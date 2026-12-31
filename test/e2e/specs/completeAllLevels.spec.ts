@@ -7,8 +7,6 @@ import { getServerUrl } from './../../../startServer';
 let browser: puppeteer.Browser;
 let page: puppeteer.Page;
 
-const baseUrl = getServerUrl();
-
 function levelHash(chapterNumber: number, levelNumber: number) {
   return `#/chapter/${chapterNumber}/level/${levelNumber}`;
 }
@@ -32,7 +30,7 @@ function buildAnswer(level: ILevel) {
 }
 
 async function reloadWithFreshState() {
-  await page.goto(`${baseUrl}/${levelHash(1, 1)}`, { waitUntil: 'networkidle0' });
+  await page.goto(`${getServerUrl()}/${levelHash(1, 1)}`, { waitUntil: 'networkidle0' });
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle0' });
 }
@@ -70,7 +68,7 @@ async function fillCode(answer: string) {
 beforeAll(async () => {
   browser = await puppeteer.launch();
   page = await browser.newPage();
-  await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await page.goto(getServerUrl(), { waitUntil: 'domcontentloaded' });
 });
 
 afterAll(async () => {
@@ -80,7 +78,7 @@ afterAll(async () => {
 describe('CSS Press game', () => {
   it('should display all levels on the dashboard', async () => {
     await startPlaying();
-    await page.goto(`${baseUrl}/#/`, { waitUntil: 'networkidle0' });
+    await page.goto(`${getServerUrl()}/#/`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.chapter');
 
     const links = await page.$$eval('.chapter .chapter__body a', (elements) =>
