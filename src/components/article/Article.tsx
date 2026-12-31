@@ -51,6 +51,7 @@ const Article = function Article(props: ArticleProps) {
       <Style>{extraStyle && additionalStyle}</Style>
       <Style>{isLevelResolved && unrippedStyle}</Style>
       <section
+        data-testid="article"
         className={
           isArticleSliding
             ? "article article--leaving"
@@ -60,7 +61,7 @@ const Article = function Article(props: ArticleProps) {
         <div className="dummy">
           <div className="dummy__content dummy__content--rotated"></div>
           <div className="dummy__img"></div>
-          <label className="article__toggle">
+          <label className="article__toggle" data-testid="pressmen-tools-toggle">
             <Toggle
               checked={isPressmenToolsOpen}
               onChange={(e: ChangeEvent<HTMLInputElement>) => onTogglePressmenTools(e.target.checked)} />

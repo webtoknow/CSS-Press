@@ -10,7 +10,11 @@
     "build": "tsc && vite build",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
-    "test": "vitest",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
     "coverage": "vitest run --coverage",
     "predeploy": "tsc && vite build --base=/CSS-Press/",
     "deploy": "gh-pages -d dist",
@@ -27,6 +31,7 @@
     "xstate": "^5.33.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/jest": "^30.0.0",
@@ -37,7 +42,6 @@
     "@vitest/coverage-v8": "^5.1.0",
     "gh-pages": "^6.3.0",
     "oxlint": "^1.93.0",
-    "puppeteer": "^25.17.0",
     "sass": "^1.108.2",
     "typescript": "~7.0.2",
     "vite": "^8.3.8",

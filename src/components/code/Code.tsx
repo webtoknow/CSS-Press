@@ -67,6 +67,7 @@ function Code({
 
   return (
     <section
+      data-testid="code"
       className={
         isCodeShaking
           ? "code code--shaking"
@@ -90,6 +91,8 @@ function Code({
         {linesOfCode === 1 ? (
           <input
             id="code"
+            data-testid="code-input"
+            aria-invalid={isWrongAnswer ? true : undefined}
             className={
               isWrongAnswer ? "code__input code__input--error" : "code__input"
             }
@@ -102,6 +105,8 @@ function Code({
         ) : (
           <textarea
             id="code"
+            data-testid="code-input"
+            aria-invalid={isWrongAnswer ? true : undefined}
             className={
               isWrongAnswer
                 ? "code__textarea code__textarea--error"
@@ -125,6 +130,7 @@ function Code({
       </article>
       <button
         id="next"
+        data-testid="next-button"
         type="button"
         className={
           isNextButtonPulsing

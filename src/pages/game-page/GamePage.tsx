@@ -75,7 +75,7 @@ function GamePage() {
   const { chapterName } = currentChapter;
 
   return (
-    <section className="game">
+    <section className="game" data-testid="game">
       <GameLevel
         key={`${chapterNumber}-${levelNumber}`}
         level={currentLevel}
@@ -96,7 +96,7 @@ function GamePage() {
           </p>
           <footer className="modal__footer">
             <button className="button mr-20" type="button" onClick={startTutorial}>Play through</button>
-            <button className="button button--secondary" type="button" id="skip-tutorial" onClick={closeTutorialModal}>Skip</button>
+            <button className="button button--secondary" type="button" id="skip-tutorial" data-testid="skip-tutorial" onClick={closeTutorialModal}>Skip</button>
           </footer>
         </Modal>, document.body as HTMLBodyElement)}
       {!currentTutorialState.matches(TutorialMachineStates.finished) && createPortal(

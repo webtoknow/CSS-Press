@@ -12,8 +12,6 @@ export default mergeConfig(viteConfig, defineConfig({
   test: {
     environment: 'node',
     globals: true,
-    setupFiles: ['./vitest.setup.ts'],
-    testTimeout: 30000,
-    hookTimeout: 30000,
+    include: ['test/unit/**/*.spec.ts'],
   }
 }));

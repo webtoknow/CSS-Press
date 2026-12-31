@@ -8,7 +8,7 @@ export interface PressmenToolsProps {
 
 export function PressmenTools ({tipInfo, tipSelector}: PressmenToolsProps) {
   return (
-    <article className="pressmen-tools">
+    <article className="pressmen-tools" data-testid="pressmen-tools">
       <header className="pressmen-tools__header">
         <h2 className="pressmen-tools__title">Styles | {tipSelector}</h2>
       </header>

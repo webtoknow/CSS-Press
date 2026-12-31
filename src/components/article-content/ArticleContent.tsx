@@ -24,7 +24,7 @@ const createParserOptions = (tipInfo: string, tipSelector: string) =>
       // For ripped effect, if the tag is an image, we should wrap it in a div with ripped-effect class
       if (domNode.attribs.class === 'misprint') {
         const rippedContent = (
-          <div className="ripped-effect">
+          <div className="ripped-effect" data-testid="misprint">
             {updateImage(domNode)}
           </div>
         );
@@ -55,7 +55,7 @@ const createParserOptions = (tipInfo: string, tipSelector: string) =>
       const props = attributesToProps(domNode.attribs);
       const classes = domNode.attribs.class + ' ripped-effect';
       const Tag = `${domNode.name}` as keyof JSX.IntrinsicElements;
-      return (<Tag {...props} className={classes}>{domNode.children[0].data}</Tag>)
+      return (<Tag {...props} className={classes} data-testid="misprint">{domNode.children[0].data}</Tag>)
     }
   },
 } as HTMLReactParserOptions);
@@ -91,6 +91,7 @@ export const ArticleContent = ({ articleContent, tipInfo, tipSelector, isPressme
   return (
     <section
       ref={parentRef}
+      data-testid="article-body"
       className="article__body"
       onMouseOver={handleMisprintMouseOver}
       onMouseOut={handleMisprintMouseOut}

@@ -70,6 +70,7 @@ export default function Menu() {
         {chapter.levels.map((level, levelIndex) => (
           <li
             key={chapterIndex + levelIndex}
+            data-testid={`menu-level-${chapterIndex + 1}-${levelIndex + 1}`}
             className="menu__level"
             onClick={() =>
               send({
@@ -99,25 +100,38 @@ export default function Menu() {
   ));
 
   return (
-    <nav className="menu">
-      <button className="menu__open" onClick={() => send({ type: 'OPEN' })} type="button">
-        <img src={iconSquare} alt="Open menu" />
+    <nav className="menu" data-testid="menu">
+      <button
+        className="menu__open"
+        aria-label="Open menu"
+        aria-expanded={snapshot.matches(MenuStates.open)}
+        onClick={() => send({ type: 'OPEN' })}
+        type="button"
+      >
+        <img src={iconSquare} alt="" />
       </button>
       <section
+        data-testid="menu-list"
         className={
           snapshot.matches(MenuStates.open)
             ? "menu__list menu__list--open"
             : "menu__list"
         }
       >
-        <button className="menu__close" onClick={() => send({ type: 'CLOSE' })} type="button">
-          <img src={iconX} alt="Close menu" />
+        <button
+          className="menu__close"
+          aria-label="Close menu"
+          onClick={() => send({ type: 'CLOSE' })}
+          type="button"
+        >
+          <img src={iconX} alt="" />
         </button>
         <ul className="menu__items">
           {chapterItems}
           <li className="menu__actions">
             <button
               className="menu__action"
+              data-testid="play-walkthrough"
               type="button"
               onClick={() => send({ type: 'PLAY_WALKTHROUGH' })}
             >
@@ -125,6 +139,7 @@ export default function Menu() {
             </button>
             <button
               className="menu__action"
+              data-testid="reset-game"
               type="button"
               onClick={() => send({ type: 'RESET_GAME' })}
             >
