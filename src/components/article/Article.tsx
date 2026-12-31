@@ -53,7 +53,7 @@ const Article = function Article(props: ArticleProps) {
       <section
         className={
           isArticleSliding
-            ? "article animate__animated animate__fadeOut animate__fast"
+            ? "article article--leaving"
             : "article"
         }
       >

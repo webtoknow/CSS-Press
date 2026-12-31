@@ -114,14 +114,14 @@ describe('CSS Press game', () => {
     await page.click('#next');
 
     await page.waitForFunction(() =>
-      document.querySelector('.code')?.classList.contains('animate__shakeX')
+      document.querySelector('.code')?.classList.contains('code--shaking')
     );
     expect(await page.$eval(selectors.code, (element) => element.className)).toContain(
       'code__input--error'
     );
 
     await page.waitForFunction(
-      () => !document.querySelector('.code')?.classList.contains('animate__shakeX')
+      () => !document.querySelector('.code')?.classList.contains('code--shaking')
     );
     expect(await page.$eval(selectors.code, (element) => element.className)).not.toContain(
       'code__input--error'
@@ -129,7 +129,7 @@ describe('CSS Press game', () => {
 
     await fillCode('font-size: 16px;');
     await page.waitForFunction(() =>
-      document.querySelector('#next')?.classList.contains('animate__pulse')
+      document.querySelector('#next')?.classList.contains('code__button--pulsing')
     );
 
     expect(await page.evaluate(() => localStorage.getItem('is-level-solved-1-1'))).toBe('true');
@@ -216,7 +216,7 @@ describe('CSS Press game', () => {
           const answer = buildAnswer(level);
           await fillCode(answer);
           await page.waitForFunction(() =>
-            document.querySelector('#next')?.classList.contains('animate__pulse')
+            document.querySelector('#next')?.classList.contains('code__button--pulsing')
           );
 
           await page.click('#next');

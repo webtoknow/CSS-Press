@@ -11,6 +11,10 @@
   display: grid;
   grid-template-rows: 38px auto 1fr;
 
+  &--leaving {
+    animation: cp-fade-out 0.8s both;
+  }
+
   @media (min-height: 1300px) {
     grid-template-rows: 1fr auto 1fr;
   }

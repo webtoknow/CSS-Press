@@ -1,0 +1,61 @@
+// Local animation keyframes.
+// Reference for more effects: https://animate.style/ (animate.css).
+// We don't install animate.css because it ships one non-tree-shakeable CSS
+// bundle; use its animation catalog as inspiration and add only the
+// keyframes we need here, then reference them from component classes.
+
+@keyframes cp-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cp-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cp-shake-x {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate(-10px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate(10px);
+  }
+}
+
+@keyframes cp-pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

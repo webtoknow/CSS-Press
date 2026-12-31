@@ -6,6 +6,10 @@
   border: 1px solid $color-black;
   padding: 22px 16px 22px 47px;
 
+  &--shaking {
+    animation: cp-shake-x 0.5s both;
+  }
+
   &__numbers {
     position: absolute;
     top: 0;
@@ -123,5 +127,9 @@
   &__button {
     position: absolute;
     right: 16px;
+
+    &--pulsing {
+      animation: cp-pulse 1s ease-in-out infinite;
+    }
   }
 }

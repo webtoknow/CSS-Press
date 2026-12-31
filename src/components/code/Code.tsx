@@ -69,7 +69,7 @@ function Code({
     <section
       className={
         isCodeShaking
-          ? "code animate__animated animate__shakeX animate__faster"
+          ? "code code--shaking"
           : "code"
       }
     >
@@ -128,7 +128,7 @@ function Code({
         type="button"
         className={
           isNextButtonPulsing
-            ? "code__button button animate__animated animate__pulse animate__infinite"
+            ? "code__button button code__button--pulsing"
             : "code__button button"
         }
         onClick={onCheck}

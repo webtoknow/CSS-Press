@@ -1,6 +1,7 @@
 @use "./../../styles/variables" as *;
 
 .pressmen-tools {
+    animation: cp-fade-in 0.8s both;
     background: $color-grey-300;
     border: 1px solid $color-black;
     box-shadow: -5px -5px $color-grey-450;
