@@ -1,5 +1,5 @@
 import { useRef, type JSX, type MouseEvent } from "react";
-import Style from "../../utils/styleIt";
+import { Style } from "../style/Style";
 import parse, {
   DOMNode,
   HTMLReactParserOptions,

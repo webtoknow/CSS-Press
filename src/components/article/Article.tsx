@@ -1,7 +1,7 @@
 
 
 import "./Article.scss";
-import Style from "../../utils/styleIt";
+import { Style } from "../style/Style";
 import { ArticleContent } from "../article-content/ArticleContent";
 import { type ChangeEvent } from "react";
 import Toggle from "../toggle/Toggle";
